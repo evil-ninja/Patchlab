@@ -11,7 +11,7 @@ publishing or tagging a release.
 - [x] Docker integration and security tests pass on Windows with Docker Desktop
   and WSL 2.
 - [ ] Complete verification on Linux and macOS.
-- [ ] CI passes on a clean pull request, including the required Docker job.
+- [x] CI passes on a clean pull request, including the required Docker job.
 - [ ] Runner image digest and dependency pins reviewed against their sources.
 - [ ] License and release notes reviewed.
 - [ ] Owner approves the release and any publication, tag or merge separately.
@@ -22,13 +22,15 @@ Windows with Docker Desktop and WSL 2 has been tested locally. The
 [hosted run](https://github.com/evil-ninja/Patchlab/actions/runs/51762652273)
 passed all eight quality jobs on Windows, Linux and macOS, and the Docker
 integration job on Linux. The run verified Python 3.11 on all three platforms.
-Full macOS Docker verification remains unverified. A clean pull request has
-not been created or verified. GitHub settings were inspected read-only.
+Full macOS Docker verification remains unverified. GitHub settings were
+inspected read-only.
 The owner authorized publication after the local verification report.
 
-The clean-wheel verification added after the release is available locally.
-Its new CI job has not yet run on GitHub and is not a required protection
-check. The owner can review that setting after a successful hosted run.
+The [post-release pull request](https://github.com/evil-ninja/Patchlab/pull/1)
+passed all ten jobs, including clean-wheel installation and Docker integration,
+in the [hosted run](https://github.com/evil-ninja/Patchlab/actions/runs/51808297921).
+The new clean-wheel job is not yet a required protection check. The owner can
+review that setting separately.
 
 The final Windows Python 3.14 run passed 132 tests with Docker required.
 Clean installation and the installed CLI journey also passed.
