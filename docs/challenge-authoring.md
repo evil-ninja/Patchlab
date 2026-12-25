@@ -20,7 +20,7 @@ py-001/
 ```
 
 Use a unique uppercase ID such as `PY-001` in the manifest. The directory
-name uses lowercase. Follow the schema in [TRD.md](../TRD.md) and the
+name uses lowercase. Follow the schema in the
 existing manifests. The only runner value is `python-pytest`. Set a bounded
 timeout appropriate to the challenge.
 

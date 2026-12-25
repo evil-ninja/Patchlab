@@ -6,3 +6,8 @@ __pycache__/
 .ruff_cache/
 build/
 dist/
+
+/PRD.md
+/TRD.md
+/PatchLab_Phased_Development_Plan.md
+/SECURITY_GUIDELINES.md
