@@ -74,5 +74,7 @@ profile. The locally built Linux AMD64 runner had image ID
 Its build-context fingerprint was
 `a302fdc0acee9f9e785925f5f569b44c964fe15ccd53a05558a3e3ca6a1295c6`.
 The test covered passing and failing tests, read-only mounts, network isolation,
-non-root execution, timeout and container cleanup. Other platforms and image IDs
-remain unverified.
+non-root execution, timeout and container cleanup. The
+[hosted Linux Docker integration job](https://github.com/evil-ninja/Patchlab/actions/runs/51762652273)
+also passed. macOS Docker execution and image IDs from other builds remain
+unverified.

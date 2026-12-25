@@ -25,6 +25,9 @@ dev = [
 [project.scripts]
 patchlab = "patchlab.cli:main"
 
+[tool.setuptools]
+include-package-data = false
+
 [tool.setuptools.packages.find]
 where = ["src"]
 namespaces = false

@@ -4,10 +4,9 @@ This checklist records the release gates. The owner must review it before
 publishing or tagging a release.
 
 - [ ] Owner reviews the implementation, security controls and challenge content.
-- [ ] Owner confirms CODEOWNERS access and enables required review and branch
-  protection rules on GitHub.
-- [ ] Owner enables private vulnerability reporting or confirms the private
-  contact route.
+- [x] GitHub main protection requires a code-owner review and the configured
+  quality and Docker checks.
+- [x] Private vulnerability reporting is enabled on GitHub.
 - [x] Clean Windows installation and complete CLI journey verified locally.
 - [x] Docker integration and security tests pass on Windows with Docker Desktop
   and WSL 2.
@@ -19,16 +18,22 @@ publishing or tagging a release.
 
 ## Current verification
 
-Windows with Docker Desktop and WSL 2 has been tested locally. Linux and macOS
-workflow coverage is configured in CI and awaits a hosted run. A clean pull
-request has not been created or verified from this workspace. Repository
-settings remain owner actions. The owner authorized publication after the
-local verification report.
+Windows with Docker Desktop and WSL 2 has been tested locally. The
+[hosted run](https://github.com/evil-ninja/Patchlab/actions/runs/51762652273)
+passed all eight quality jobs on Windows, Linux and macOS, and the Docker
+integration job on Linux. The run verified Python 3.11 on all three platforms.
+Full macOS Docker verification remains unverified. A clean pull request has
+not been created or verified. GitHub settings were inspected read-only.
+The owner authorized publication after the local verification report.
+
+The clean-wheel verification added after the release is available locally.
+Its new CI job has not yet run on GitHub and is not a required protection
+check. The owner can review that setting after a successful hosted run.
 
 The final Windows Python 3.14 run passed 132 tests with Docker required.
 Clean installation and the installed CLI journey also passed.
 Clean Windows Python 3.12 and 3.13 environments each passed 130 non-Docker
-tests. Python 3.11 remains a hosted CI verification item.
+tests. The hosted quality matrix also passed on Python 3.11.
 
 ## Dependency and workflow provenance
 
