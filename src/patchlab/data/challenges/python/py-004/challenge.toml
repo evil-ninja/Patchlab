@@ -1,0 +1,12 @@
+schema_version = 1
+id = "PY-004"
+title = "Add a regression test"
+language = "python"
+difficulty = "intermediate"
+description = """An existing defect has no regression test.
+Learning objectives: Design a test that exposes a known defect.
+Expected behaviour: Add a focused regression test that detects the defect."""
+estimated_minutes = 35
+tags = ["testing", "regression"]
+runner = "python-pytest"
+timeout_seconds = 15

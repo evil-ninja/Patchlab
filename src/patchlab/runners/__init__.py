@@ -1,0 +1,1 @@
+"""Restricted challenge execution adapters."""

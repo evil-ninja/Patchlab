@@ -1,0 +1,12 @@
+schema_version = 1
+id = "PY-002"
+title = "Validate order quantities"
+language = "python"
+difficulty = "beginner"
+description = """An order processor accepts invalid quantities.
+Learning objectives: Practise input validation and exception handling.
+Expected behaviour: Reject invalid quantities while preserving valid orders."""
+estimated_minutes = 25
+tags = ["validation", "exceptions"]
+runner = "python-pytest"
+timeout_seconds = 10

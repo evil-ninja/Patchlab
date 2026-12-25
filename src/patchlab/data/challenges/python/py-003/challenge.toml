@@ -1,0 +1,12 @@
+schema_version = 1
+id = "PY-003"
+title = "Repair a CSV reader"
+language = "python"
+difficulty = "intermediate"
+description = """A CSV reader mishandles malformed and edge-case records.
+Learning objectives: Trace file parsing and handle unusual input.
+Expected behaviour: Read valid records and handle malformed records consistently."""
+estimated_minutes = 40
+tags = ["files", "csv", "debugging"]
+runner = "python-pytest"
+timeout_seconds = 15

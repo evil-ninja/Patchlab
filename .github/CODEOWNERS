@@ -1,0 +1,9 @@
+# Repository owner reviews changes to execution, packaging and security.
+/src/ @evil-ninja
+/tests/security/ @evil-ninja
+/tests/integration/ @evil-ninja
+/.github/ @evil-ninja
+/pyproject.toml @evil-ninja
+/constraints.txt @evil-ninja
+/SECURITY* @evil-ninja
+/LICENSE @evil-ninja

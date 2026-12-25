@@ -1,0 +1,12 @@
+schema_version = 1
+id = "PY-001"
+title = "Fix the calculator"
+language = "python"
+difficulty = "beginner"
+description = """A calculator produces incorrect results in edge cases.
+Learning objectives: Trace function behaviour and identify a defect.
+Expected behaviour: Arithmetic functions return the correct results and handle invalid operations clearly."""
+estimated_minutes = 20
+tags = ["debugging", "functions", "testing"]
+runner = "python-pytest"
+timeout_seconds = 10

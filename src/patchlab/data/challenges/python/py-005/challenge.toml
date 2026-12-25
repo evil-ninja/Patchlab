@@ -1,0 +1,12 @@
+schema_version = 1
+id = "PY-005"
+title = "Fix stale cache behaviour"
+language = "python"
+difficulty = "advanced"
+description = """A cache can return stale values after state changes.
+Learning objectives: Debug state transitions and cache invalidation.
+Expected behaviour: Cached results reflect changes to the underlying state."""
+estimated_minutes = 60
+tags = ["caching", "state", "debugging"]
+runner = "python-pytest"
+timeout_seconds = 20
