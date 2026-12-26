@@ -23,4 +23,4 @@ Challenge code runs in a restricted local Docker container. The workspace and
 trusted tests are mounted read-only, networking is disabled, and resource
 limits apply. Docker and the host kernel remain part of the trust boundary.
 Local progress is not tamper-proof. See the [runner guide](docs/runner-security.md)
-and [security guidelines](SECURITY_GUIDELINES.md) for controls and limitations.
+for controls and limitations.
