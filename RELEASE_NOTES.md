@@ -2,7 +2,7 @@
 
 PatchLab provides a local CLI for five Python maintenance challenges, with
 progressive hints, restricted Docker evaluation and SQLite progress tracking.
-The release candidate includes environment diagnostics, repeatable runner
+The release includes environment diagnostics, repeatable runner
 setup and contributor guidance.
 
 ## Runner
@@ -21,7 +21,8 @@ for verification provenance and the locally built image identity.
   use the verified local image without container networking.
 - Local results are learning feedback and can be manipulated by a user who
   controls the machine. Containers share the host kernel.
-- Windows Docker Desktop has been verified locally. Linux and macOS
-  verification remains subject to the release checklist.
+- Windows Docker Desktop has been verified locally. Hosted Linux Docker
+  integration and macOS quality checks passed. macOS Docker execution remains
+  unverified. See the [release checklist](docs/release-checklist.md).
 - The runner rejects unsafe workspace links. Concurrent hostile changes to
   host paths can still create races.
