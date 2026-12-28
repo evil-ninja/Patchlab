@@ -18,12 +18,14 @@ class WorkspaceError(ValueError):
     """A workspace operation failed or its target could not be proven safe."""
 
 
-def _reject_links_in_tree(root: Path) -> None:
+def _validate_reset_tree(root: Path) -> None:
     pending = [root]
     while pending:
         current = pending.pop()
         if is_link_or_reparse(current):
             raise WorkspaceError("Workspace contains a symbolic link or junction; reset refused.")
+        if os.path.ismount(current):
+            raise WorkspaceError("Workspace contains a mount; reset refused.")
         for child in current.iterdir():
             if is_link_or_reparse(child):
                 raise WorkspaceError(
@@ -172,9 +174,9 @@ class WorkspaceManager:
         try:
             if not target.is_dir():
                 raise WorkspaceError(f"No workspace exists for {challenge_id}.")
-            _reject_links_in_tree(target)
             if not self.has_workspace(challenge_id):
                 raise WorkspaceError(f"No workspace exists for {challenge_id}.")
+            _validate_reset_tree(target)
             self.workspace_path(challenge_id)
             shutil.rmtree(target)
         except OSError as exc:

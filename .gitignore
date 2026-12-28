@@ -7,6 +7,8 @@ __pycache__/
 build/
 dist/
 
+# Local planning documents
+/MVP.md
 /PRD.md
 /TRD.md
 /PatchLab_Phased_Development_Plan.md

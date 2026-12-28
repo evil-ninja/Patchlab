@@ -30,6 +30,13 @@ def test_invalid_hint_files_are_rejected(tmp_path: Path, content: bytes) -> None
         read_hint(tmp_path, 1)
 
 
+def test_multiline_windows_hint(tmp_path: Path) -> None:
+    hints = tmp_path / "hints"
+    hints.mkdir()
+    (hints / "01.md").write_bytes(b"First\r\nSecond\r\n")
+    assert read_hint(tmp_path, 1) == "First\nSecond"
+
+
 def test_missing_hint_is_reported(tmp_path: Path) -> None:
     with pytest.raises(HintError, match="unavailable"):
         read_hint(tmp_path, 1)

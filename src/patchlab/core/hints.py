@@ -24,7 +24,7 @@ def read_hint(directory: Traversable, level: int) -> str:
             content = hint.read(_MAX_HINT_BYTES + 1)
         if len(content) > _MAX_HINT_BYTES:
             raise HintError("Bundled hint exceeds the size limit.")
-        text = content.decode("utf-8").strip()
+        text = content.decode("utf-8").replace("\r\n", "\n").strip()
     except (OSError, UnicodeError) as exc:
         raise HintError(f"Hint level {level} is unavailable.") from exc
     if not text or any(not char.isprintable() and char != "\n" for char in text):

@@ -161,3 +161,16 @@ def test_execution_rejects_nested_mounts(tmp_path: Path, source: Path, monkeypat
     monkeypatch.setattr("patchlab.core.workspace.os.path.ismount", lambda path: path == nested)
     with pytest.raises(WorkspaceError, match="nested mount"):
         manager.validate_for_execution("PY-001")
+
+
+@pytest.mark.parametrize("directory", [".", "nested"])
+def test_reset_preserves_mounted_directories(
+    tmp_path: Path, source: Path, monkeypatch: pytest.MonkeyPatch, directory: str
+) -> None:
+    manager = WorkspaceManager(tmp_path / "data")
+    workspace = manager.create("PY-001", source)
+    mounted = workspace / directory
+    monkeypatch.setattr(os.path, "ismount", lambda path: path == mounted)
+    with pytest.raises(WorkspaceError, match="mount"):
+        manager.reset("PY-001")
+    assert (workspace / "nested" / "example.txt").is_file()
