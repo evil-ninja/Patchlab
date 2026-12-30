@@ -6,6 +6,8 @@ PatchLab is a local-first CLI for practising software maintenance through five
 Python challenges. Edit a workspace in your own editor and check it using a
 restricted Docker container. Progress stays on your machine.
 
+[Explore the PatchLab walkthrough and V2 update](https://www.portfolio-garvit-hada.in/patchlab/)
+
 ## 1. Get the project
 
 You need Python 3.11 or later and a local Docker Linux daemon. On Windows,
