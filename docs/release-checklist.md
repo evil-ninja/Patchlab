@@ -4,15 +4,16 @@ This checklist records the release gates. The owner must review it before
 publishing or tagging a release.
 
 - [ ] Owner reviews the implementation, security controls and challenge content.
-- [x] GitHub main protection requires a code-owner review and the configured
-  quality and Docker checks.
+- [ ] Review the administrator exception against the repository security policy.
+  Administrators can push directly to main. Other contributors require a
+  code-owner review and the configured quality and Docker checks.
 - [x] Private vulnerability reporting is enabled on GitHub.
 - [x] Clean Windows installation and complete CLI journey verified locally.
 - [x] Docker integration and security tests pass on Windows with Docker Desktop
   and WSL 2.
 - [ ] Complete verification on Linux and macOS.
 - [x] CI passes on a clean pull request, including the required Docker job.
-- [ ] Runner image digest and dependency pins reviewed against their sources.
+- [x] Runner base image digest and dependency pins checked against their sources.
 - [ ] License and release notes reviewed.
 - [ ] Owner approves the release and any publication, tag or merge separately.
 
@@ -38,6 +39,14 @@ Clean Windows Python 3.12 and 3.13 environments each passed 130 non-Docker
 tests. The hosted quality matrix also passed on Python 3.11.
 
 ## Dependency and workflow provenance
+
+On 2026-12-31 the SHA-256 of the OCI index returned by Docker Hub for
+`library/python` matched the digest in the [Dockerfile](../src/patchlab/data/runner/python/Dockerfile).
+The version-specific [PyPI JSON API](https://docs.pypi.org/api/json/) listed
+non-yanked wheels for all 19 constrained packages and the pinned setuptools
+build backend. All five hashes in the [runner requirements](../src/patchlab/data/runner/python/requirements.txt)
+matched published wheels. These checks establish artifact identity and
+availability at review time. Platform testing is tracked separately.
 
 The exact versions in `constraints.txt` were resolved and checked in a clean
 Windows environment. Review them when updating dependencies. The runner's

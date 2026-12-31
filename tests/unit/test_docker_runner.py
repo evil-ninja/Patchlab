@@ -15,6 +15,20 @@ IMAGE_ID = "sha256:" + "a" * 64
 ENDPOINT = "npipe:////./pipe/dockerDesktopLinuxEngine"
 
 
+def test_build_context_normalizes_only_line_endings(tmp_path: Path, monkeypatch) -> None:
+    directory = tmp_path / "data" / "runner" / "python"
+    directory.mkdir(parents=True)
+    monkeypatch.setattr(docker, "files", lambda _: tmp_path)
+    for name in docker._CONTEXT_FILES:
+        (directory / name).write_bytes(b"first\nsecond\n")
+    expected = docker._context()
+    for name in docker._CONTEXT_FILES:
+        (directory / name).write_bytes(b"first\r\nsecond\r\n")
+    assert docker._context() == expected
+    (directory / "requirements.txt").write_bytes(b"changed\r\n")
+    assert docker._context()[1] != expected[1]
+
+
 def test_setup_reuses_verified_image(monkeypatch) -> None:
     runner = docker.DockerRunner()
     monkeypatch.setattr(runner, "check_daemon", lambda: ENDPOINT)
@@ -111,6 +125,9 @@ def test_daemon_must_enforce_security_controls(monkeypatch) -> None:
     info["security"] = ["name=seccomp,profile=unconfined"]
     with pytest.raises(docker.DockerUnavailableError, match="seccomp"):
         docker._check_daemon()
+    info["security"] = ["name=seccomp,profile=default-custom"]
+    with pytest.raises(docker.DockerUnavailableError, match="seccomp"):
+        docker._check_daemon()
     info["security"] = ["name=seccomp,profile=builtin"]
     info["pids"] = False
     with pytest.raises(docker.DockerUnavailableError, match="resource limits"):
@@ -137,6 +154,10 @@ def test_prepare_and_verify_image_identity(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setattr(docker, "_invoke", invoke)
     assert runner.prepare_image() == IMAGE_ID
     assert runner._ready_image(ENDPOINT) == IMAGE_ID
+    monkeypatch.setattr(docker, "_context", lambda: ({}, "b" * 64))
+    with pytest.raises(docker.DockerUnavailableError, match="outdated"):
+        runner._ready_image(ENDPOINT)
+    monkeypatch.setattr(docker, "_context", lambda: ({}, fingerprint))
     monkeypatch.setattr(docker, "_inspect_image", lambda *args: (IMAGE_ID, {}))
     with pytest.raises(docker.DockerUnavailableError, match="missing"):
         runner._ready_image(ENDPOINT)

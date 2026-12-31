@@ -123,8 +123,7 @@ def _check_daemon() -> str:
     security = info.get("security")
     if not isinstance(security, list) or not any(
         isinstance(option, str)
-        and option.startswith("name=seccomp,")
-        and ("profile=builtin" in option or "profile=default" in option)
+        and option in {"name=seccomp,profile=builtin", "name=seccomp,profile=default"}
         for option in security
     ):
         raise DockerUnavailableError("Docker must enable its default seccomp profile.")
@@ -181,7 +180,10 @@ def _run_arguments(workspace: Path, tests: Path, image_id: str, name: str) -> li
 
 def _context() -> tuple[dict[str, bytes], str]:
     root = files("patchlab").joinpath("data", "runner", "python")
-    contents = {name: root.joinpath(name).read_bytes() for name in _CONTEXT_FILES}
+    # Hash exactly the bytes staged for Docker, including on older Windows checkouts.
+    contents = {
+        name: root.joinpath(name).read_bytes().replace(b"\r\n", b"\n") for name in _CONTEXT_FILES
+    }
     digest = hashlib.sha256()
     for name, content in contents.items():
         digest.update(name.encode("ascii") + b"\0" + hashlib.sha256(content).digest())
@@ -284,7 +286,10 @@ class DockerRunner:
                 _read_metadata(metadata)
             existing = _inspect_image(endpoint, _IMAGE_TAG)
             if existing is not None and existing[1].get(_CONTEXT_LABEL) != fingerprint:
-                raise DockerError("The runner tag already belongs to a different image context.")
+                raise DockerError(
+                    f"The runner tag {_IMAGE_TAG} belongs to a different build. "
+                    "Check which PatchLab installation is active before retrying setup."
+                )
             with tempfile.TemporaryDirectory(
                 prefix="patchlab-build-", dir=self.cache_dir
             ) as temporary:
@@ -349,7 +354,9 @@ class DockerRunner:
             raise DockerUnavailableError("Runner image is not prepared. Run patchlab setup first.")
         data = _read_metadata(path)
         if data.get("context") != fingerprint:
-            raise DockerUnavailableError("Runner image metadata is outdated. Run setup again.")
+            raise DockerUnavailableError(
+                "Runner image metadata is outdated. Check your active virtual environment."
+            )
         image_id = data.get("image_id")
         if not isinstance(image_id, str) or not _IMAGE_ID.fullmatch(image_id):
             raise DockerUnavailableError("Runner image ID is invalid. Run setup again.")

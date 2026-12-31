@@ -6,7 +6,18 @@ from pathlib import Path
 
 import pytest
 
-from scripts.verify_packaging import inspect_wheel, required_resources
+from scripts.verify_packaging import inspect_wheel, required_resources, verify_diagnostics
+
+
+def test_fresh_install_may_lack_docker_but_requires_writable_storage() -> None:
+    output = (
+        "OK  PatchLab  installed\nOK  Python  supported\nFAIL  Docker CLI  missing\n"
+        "FAIL  Docker daemon  stopped\nFAIL  Runner image  unavailable\n"
+        "OK  Application data  writable\n"
+    )
+    verify_diagnostics(output)
+    with pytest.raises(RuntimeError, match="failed Application data"):
+        verify_diagnostics(output.replace("OK  Application data", "FAIL  Application data"))
 
 
 def test_required_resources_are_available() -> None:

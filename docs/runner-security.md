@@ -23,6 +23,20 @@ ID and context label before running with `--pull=never`. The actual local ID
 depends on the platform and build. Record verified IDs during release testing.
 The local ID is an image content identifier, not a published registry digest.
 
+## Image conflicts
+
+The Dockerfile, requirements and entry script use LF line endings. PatchLab
+converts CRLF to LF before both hashing and staging these three text files.
+Other content changes still produce a different fingerprint.
+
+If setup reports a conflicting tag, inspect the local image with
+`docker image inspect patchlab-python-runner:0.1.0`. Compare its ID and
+`org.patchlab.runner.context` label with the build you intend to use.
+An older CRLF build can have a different label. Have the image owner verify
+its origin and preserve any needed image under a separate tag before freeing
+the PatchLab tag. Then run `patchlab setup` and `patchlab doctor`.
+Editing the cache to accept a different image defeats the identity check.
+
 ## Execution controls
 
 The fixed argument list is in `runners/docker.py`. Runs use no network,

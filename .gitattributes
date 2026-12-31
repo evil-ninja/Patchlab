@@ -1,0 +1,4 @@
+# Keep Docker build inputs byte-identical across Git checkout settings.
+/src/patchlab/data/runner/python/Dockerfile text eol=lf
+/src/patchlab/data/runner/python/requirements.txt text eol=lf
+/src/patchlab/data/runner/python/runner_entry.py text eol=lf

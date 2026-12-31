@@ -45,10 +45,12 @@ def test_missing_docker_and_image_are_reported(tmp_path: Path, monkeypatch) -> N
         check.name: check for check in diagnose_environment(StubDocker(image=False), workspaces)
     }
     assert checks["Docker daemon"].ok and not checks["Runner image"].ok
+    assert checks["Runner image"].detail.count("patchlab setup") == 1
     checks = {
         check.name: check for check in diagnose_environment(StubDocker(daemon=False), workspaces)
     }
     assert not checks["Docker daemon"].ok and not checks["Runner image"].ok
+    assert "docker version" in checks["Docker daemon"].detail
 
 
 def test_unwritable_data_location_is_reported(tmp_path: Path) -> None:

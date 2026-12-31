@@ -75,6 +75,20 @@ patchlab doctor
 Checks run without container networking. See the [release checklist](docs/release-checklist.md)
 for platform coverage. Docker execution on macOS still needs verification.
 
+### If the runner is unavailable
+
+- **Docker daemon failed.** Start Docker and wait for `docker version` to
+  show a server. On Windows, confirm Docker Desktop is using WSL 2 and
+  Linux containers. Run `patchlab doctor` again before preparing the image.
+- **Outdated metadata.** Check which installation you are using with
+  `Get-Command patchlab` in PowerShell or `command -v patchlab` in Bash.
+  Activate the intended environment. If you installed an older checkout,
+  run `python -m pip install -c constraints.txt .` from the updated checkout.
+  Run `patchlab setup` and then `patchlab doctor` in that same environment.
+- **Runner tag belongs to a different build.** Setup stops to preserve
+  the existing image. Follow the [image checks](docs/runner-security.md#image-conflicts)
+  before trying again.
+
 ## 4. Complete your first challenge
 
 ```text

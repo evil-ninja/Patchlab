@@ -10,7 +10,7 @@ def test_valid_quantities() -> None:
     assert order_total(3, 1) == 3
 
 
-@pytest.mark.parametrize("quantity", [0, -1, 1.5, "2", None, True, False])
+@pytest.mark.parametrize("quantity", [0, -1, 1.5, 2.0, "2", None, True, False])
 def test_invalid_quantities(quantity: object) -> None:
     from orders import order_total
 

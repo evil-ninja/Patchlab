@@ -63,7 +63,7 @@ def diagnose_environment(
             endpoint = runner.check_daemon()
         except (DockerError, OSError) as exc:
             checks.append(
-                Diagnostic("Docker daemon", False, f"Start a supported local daemon. {exc}")
+                Diagnostic("Docker daemon", False, f"{exc} Check the server with docker version.")
             )
         else:
             checks.append(
@@ -79,7 +79,10 @@ def diagnose_environment(
         try:
             runner.check_image(endpoint)
         except (DockerError, OSError) as exc:
-            checks.append(Diagnostic("Runner image", False, f"Run patchlab setup. {exc}"))
+            detail = str(exc)
+            if "patchlab setup" not in detail:
+                detail += " Run patchlab setup."
+            checks.append(Diagnostic("Runner image", False, detail))
         else:
             checks.append(Diagnostic("Runner image", True, "Verified local image is ready."))
     writable = _writable_directory(workspaces.data_dir)

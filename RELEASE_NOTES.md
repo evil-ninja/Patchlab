@@ -1,3 +1,17 @@
+# PatchLab v0.1.1 (unreleased draft)
+
+- Runner setup and verification use consistent line endings across checkouts.
+- Docker diagnostics explain how to check the server and active environment.
+- The daemon check rejects custom seccomp profile names that start with
+  `default` or `builtin`.
+- Workspace reset rejects detected mount points. Multiline hints support CRLF.
+- Order and cache checks cover whole-number floats and updates to zero prices.
+- Clean installation checks require working application storage even when
+  Docker is unavailable.
+
+See the [runner guide](docs/runner-security.md#image-conflicts) for existing
+image conflicts. The installed package version remains 0.1.0 during review.
+
 # PatchLab v0.1.0
 
 PatchLab provides a local CLI for five Python maintenance challenges, with

@@ -68,6 +68,23 @@ def run(
     return result
 
 
+def verify_diagnostics(output: str) -> None:
+    """Allow missing Docker prerequisites but require a working CLI and data path."""
+    for label in (
+        "PatchLab",
+        "Python",
+        "Application data",
+        "Docker CLI",
+        "Docker daemon",
+        "Runner image",
+    ):
+        match = re.search(rf"^(OK|FAIL)  {label}  ", output, re.MULTILINE)
+        if not match:
+            raise RuntimeError(f"Installed doctor omitted {label}.")
+        if label in ("PatchLab", "Python", "Application data") and match[1] != "OK":
+            raise RuntimeError(f"Installed doctor failed {label}.\n{output}")
+
+
 def main() -> None:
     """Build from a clean copy, inspect the wheel and exercise the installed CLI."""
     env = os.environ.copy()
@@ -155,16 +172,7 @@ def main() -> None:
         if not all(f"PY-{i:03}" in listing.stdout for i in range(1, 6)):
             raise RuntimeError("Installed CLI did not list all five challenges.")
         doctor = run([str(cli), "doctor"], cwd=work, env=env, allowed=(0, 3))
-        for label in (
-            "PatchLab",
-            "Python",
-            "Docker CLI",
-            "Docker daemon",
-            "Runner image",
-            "Application data",
-        ):
-            if label not in doctor.stdout:
-                raise RuntimeError(f"Installed doctor omitted {label}.")
+        verify_diagnostics(doctor.stdout)
         print("Non-editable installation, resources and list verified.")
         print(f"Doctor exit: {doctor.returncode}.")
         print(doctor.stdout.rstrip())

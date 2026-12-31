@@ -16,6 +16,9 @@ def test_updates_are_visible_after_cached_reads() -> None:
     assert cache.get_price("pear") == 3.0
     cache.set_price("apple", 5.0)
     assert cache.get_price("apple") == 5.0
+    cache.set_price("pear", 0.0)
+    assert cache.get_price("pear") == 0.0
+    assert cache.get_price("apple") == 5.0
 
 
 def test_unknown_product() -> None:
