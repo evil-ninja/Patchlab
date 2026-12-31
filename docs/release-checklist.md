@@ -11,20 +11,33 @@ publishing or tagging a release.
 - [x] Clean Windows installation and complete CLI journey verified locally.
 - [x] Docker integration and security tests pass on Windows with Docker Desktop
   and WSL 2.
-- [ ] Complete verification on Linux and macOS.
+- [x] Verify clean wheel installation on Linux, Windows and macOS.
+- [x] Run Docker integration and security checks on Linux.
+- [ ] Run the Docker challenge workflow on macOS.
 - [x] CI passes on a clean pull request, including the required Docker job.
 - [x] Runner base image digest and dependency pins checked against their sources.
-- [ ] License and release notes reviewed.
+- [x] Check the Apache 2.0 license text and review the draft release notes.
 - [ ] Owner approves the release and any publication, tag or merge separately.
 
 ## Current verification
+
+The [Phase 8 run](https://github.com/evil-ninja/Patchlab/actions/runs/52991336927)
+passed all ten jobs at `175ace3`. Clean wheel installation ran on Python 3.11
+on Linux, Windows and macOS. Docker integration ran on Linux. On Windows
+with Docker Desktop and WSL 2, all 140 tests passed with Docker required,
+and all six installed CLI diagnostics passed.
+
+The repository license matched the Apache Foundation text after whitespace
+normalization. The draft release notes contain the Dockerfile's pinned digest.
+The package still reports 0.1.0. A 0.1.1 release requires separate approval.
+
+## Original v0.1 verification
 
 Windows with Docker Desktop and WSL 2 has been tested locally. The
 [hosted run](https://github.com/evil-ninja/Patchlab/actions/runs/51762652273)
 passed all eight quality jobs on Windows, Linux and macOS, and the Docker
 integration job on Linux. The run verified Python 3.11 on all three platforms.
-Full macOS Docker verification remains unverified. GitHub settings were
-inspected read-only.
+The macOS jobs covered quality checks only at that time.
 The owner authorized publication after the local verification report.
 
 The [post-release pull request](https://github.com/evil-ninja/Patchlab/pull/1)
